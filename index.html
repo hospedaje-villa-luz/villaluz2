@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospedaje Villa Luz</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+    /* Estilos adicionales para el Hero y Swiper */
+    .hero-mejorado { position: relative; height: 70vh; overflow: hidden; }
+   .mySwiper img { width: 100%; height: 70vh; object-fit: cover; filter: brightness(70%); position: relative; z-index: 1; }
+    .bienvenida-texto.mejorado { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; text-shadow: 2px 2px 12px black; background: rgba(0,0,0,0.35); padding: 25px 45px; border-radius: 18px; backdrop-filter: blur(6px); animation: fadeIn 1.8s; z-index: 10; }
+    @keyframes fadeIn { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .swiper-pagination-bullet { background: white; opacity: 0.8; }
+    .swiper-pagination-bullet-active { background: #ffeb3b; }
+</style>
+</head>
+<body>
+    <header>
+        <a href="admin.html" class="admin-btn">⚙️</a>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="IMG/logo.jpeg" alt="Logo Villa Luz Hospedaje" class="logo">
+                <span class="nombre-sitio">Hospedaje Villa Luz</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#cupones">Cupones</a></li>
+                <li><a href="#normas">Normas</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero-mejorado">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="IMG/hospedaje fachada (1).jpeg" alt="Fachada 1"/></div>
+                <div class="swiper-slide"><img src="IMG/hospedaje fachada (2).jpeg" alt="Fachada 2"/></div>
+                <div class="swiper-slide"><img src="IMG/hospedaje fachada (3).jpeg" alt="Fachada 3"/></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="bienvenida-texto mejorado">
+            <h2>Bienvenido a Hospedaje Villa Luz</h2>
+            <p>Comodidad, descanso y una experiencia inolvidable.</p>
+        </div>
+    </section>
+
+    <section id="cupones" class="cupones-section">
+        <div id="cupones-container-dinamico">Cargando ofertas...</div>
+    </section>
+
+    <section id="normas" class="normas-section">
+        <h2>🏡 Normas del Hospedaje Villa Luz</h2>
+        <p class="intro-normas">Para garantizar una estadía agradable, por favor tenga en cuenta:</p>
+        <div class="normas-container">
+            <div class="norma-card"><h3>1. Mascotas</h3><p>Solo perros y gatos. Dueños responsables de su limpieza y comportamiento.</p></div>
+            <div class="norma-card"><h3>2. Utensilios</h3><p>De uso exclusivo durante la estancia. Prohibido retirarlos.</p></div>
+            <div class="norma-card"><h3>3. Áreas verdes</h3><p>Cuide las plantas. No cortar sin autorización.</p></div>
+            <div class="norma-card"><h3>4. Orden y limpieza</h3><p>Cada huésped es responsable del orden en áreas privadas y comunes.</p></div>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="card" style="text-align:center;">
+        <h2>Nuestra Ubicación</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.088677133567!2d-73.2446856252532!3d5.77186533304876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e6a6b2d4c8a6b37%3A0x1b0c5a8a7b4d3e2f!2sSotaquir%C3%A1%2C%20Boyac%C3%A1!5e0!3m2!1ses!2sco!4v1710000000000!5m2!1ses!2sco" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🏡 Villa Luz Hospedaje</h3>
+                <p>Comodidad y naturaleza al mejor precio.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>📞 WhatsApp: +57 321 309 6656</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Villa Luz Hospedaje.</p>
+        </div>
+    </footer>
+
+
+    <div id="formCuponModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; width:90%; max-width:450px; padding:30px; border-radius:15px; position:relative;">
+            
+            <h2 style="color:#1a237e; text-align:center;">Reservar Cupón</h2>
+            <p id="cuponSeleccionadoTitulo" style="font-weight:bold; text-align:center; color:#555; margin-bottom:20px;"></p>
+
+            <form id="reservationFormHandler">
+                <label style="display:block; margin-top:10px;">Nombre Completo:</label>
+                <input type="text" id="nombreCupon" required style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ddd; border-radius:5px;">
+
+                <label style="display:block;">Número de Teléfono (WhatsApp):</label>
+                <input type="tel" id="numeroCupon" required style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ddd; border-radius:5px;">
+
+                <div style="display:flex; gap:10px;">
+                    <div style="flex:1;">
+                        <label style="display:block;">Fecha llegada:</label>
+                        <input type="date" id="fechaInicioCupon" required style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </div>
+                    <div style="flex:1;">
+                        <label style="display:block;">Fecha salida:</label>
+                        <input type="date" id="fechaFinCupon" required style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </div>
+                </div>
+
+                <button type="submit" style="background:#25D366; color:white; width:100%; padding:12px; border:none; border-radius:8px; font-size:16px; font-weight:bold; margin-top:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20" alt="WS">
+                    Enviar Reserva por WhatsApp
+                </button>
+            </form>
+
+            <button onclick="cerrarFormularioModal()" style="background:transparent; color:#777; border:none; position:absolute; top:15px; right:15px; font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", { loop: true, autoplay: { delay: 3000 }, pagination: { el: ".swiper-pagination", clickable: true } });
+    </script>
+
+    <script>
+        // 1. Cargar Cupones desde localStorage (Simulación de base de datos)
+        document.addEventListener("DOMContentLoaded", function () {
+            // Intentamos leer los cupones del administrador, si no hay, usamos unos por defecto.
+            let cuponesData = JSON.parse(localStorage.getItem("cupones_admin")) || [
+                { titulo: "Cupón Bienvenida", descripcion: "1 Habitación Doble 🛏️\nBaño privado 🚿\nWifi gratis", precio: 120000, activo: true },
+                { titulo: "Plan Familiar", descripcion: "2 Habitaciones 🛏️🛏️\nCocina disponible 🍽️\nParqueadero 🚗", precio: 250000, activo: true }
+            ];
+            renderizarCuponesWeb(cuponesData);
+        });
+
+        function renderizarCuponesWeb(cupones) {
+            const contenedor = document.getElementById("cupones-container-dinamico");
+            contenedor.parentElement.innerHTML = `
+                <h2>🎟️ Ofertas y Paquetes Disponibles</h2>
+                <p class="intro-cupon">Selecciona el paquete ideal para tu descanso y resérvalo directamente.</p>
+                <div class="cupones-container" id="grid-cupones"></div>
+                <p class="info-extra">📊 Precios pueden variar en temporada alta.<br>❗ Se permite ingreso de mascotas.</p>
+            `;
+
+            const grid = document.getElementById("grid-cupones");
+            let hayActivos = false;
+
+            cupones.forEach(c => {
+                if(c.activo) { // Solo mostramos los activos
+                    hayActivos = true;
+                    const listaDesc = c.descripcion.split('\n').map(item => `<li>${item}</li>`).join('');
+                    grid.innerHTML += `
+                        <div class="cupon-card">
+                            <h3>${c.titulo}</h3>
+                            <ul>${listaDesc}</ul>
+                            <p class="precio">$${parseInt(c.precio).toLocaleString()}</p>
+                            <button class="btn-reservar-cupon" onclick="abrirModalReserva('${c.titulo}')">
+                                Reservar este cupón
+                            </button>
+                        </div>
+                    `;
+                }
+            });
+
+            if(!hayActivos) {
+                grid.innerHTML = "<p>No hay ofertas disponibles en este momento.</p>";
+            }
+        }
+
+        // 2. Lógica del Modal de Reserva
+        let cuponActualSeleccionado = "";
+        const modal = document.getElementById("formCuponModal");
+
+        function abrirModalReserva(tituloCupon) {
+            cuponActualSeleccionado = tituloCupon;
+            document.getElementById("cuponSeleccionadoTitulo").innerText = "Solicitando: " + tituloCupon;
+            modal.style.display = "flex";
+        }
+
+        function cerrarFormularioModal() {
+            modal.style.display = "none";
+        }
+
+        // Cerrar si se da click fuera del contenido del modal
+        window.onclick = function(event) {
+            if (event.target == modal) { cerrarFormularioModal(); }
+        }
+
+        // 3. Enviar a WhatsApp
+        document.getElementById("reservationFormHandler").addEventListener("submit", function(e) {
+            e.preventDefault();
+            let nombre = document.getElementById("nombreCupon").value;
+            let inicio = document.getElementById("fechaInicioCupon").value;
+            let fin = document.getElementById("fechaFinCupon").value;
+
+            let mensaje = `🛎️ *Nueva Solicitud de Reserva*\n\n` +
+                          `👤 Nombre: ${nombre}\n` +
+                          `🎟️ Cupón deseado: *${cuponActualSeleccionado}*\n` +
+                          `📅 Del: ${inicio}\n` +
+                          `📅 Al: ${fin}\n\n` +
+                          `Hola, quisiera confirmar disponibilidad para esta reserva.`;
+
+            let numeroWhatsApp = "573213096656"; // TU NÚMERO AQUÍ
+            let url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, "_blank");
+            cerrarFormularioModal();
+        });
+    </script>
+
+</body>
+</html>

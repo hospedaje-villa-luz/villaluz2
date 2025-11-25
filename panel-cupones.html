@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Cupones - Villa Luz</title>
+    <link rel="stylesheet" href="panel-cupones.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>Villa Luz Admin</h2>
+    <ul>
+        <li class="active"><i class="fa-solid fa-ticket"></i> Gestionar Cupones</li>
+        <li onclick="window.location.href='index.html'"><i class="fa-solid fa-globe"></i> Ver Página Web</li>
+        <li onclick="window.location.href='admin.html'" style="margin-top: 50px; background: rgba(255,0,0,0.1); color: #ff6b6b;"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</li>
+    </ul>
+</aside>
+
+<main>
+    <header class="topbar">
+        <h1>Gestión de Ofertas y Cupones</h1>
+    </header>
+
+    <div class="actions-bar">
+        <button class="btn-agregar" onclick="abrirModalCrear()">
+            <i class="fa-solid fa-plus"></i> Agregar Nuevo Cupón
+        </button>
+    </div>
+
+    <section class="cupones-container" id="listaCuponesAdmin">
+        </section>
+
+    <div class="modal" id="modalCupon">
+        <div class="modal-content">
+            <h2 id="modalTitle">Editar Cupón</h2>
+            <input type="hidden" id="editIndex"> <label>Título de la oferta:</label>
+            <input type="text" id="tituloInput" placeholder="Ej: Escapada Romántica">
+
+            <label>Descripción (Usa 'Enter' para separar ítems):</label>
+            <textarea id="descripcionInput" rows="5" placeholder="Ej: 1 Habitación&#10;Wifi Gratis&#10;Desayuno incluido"></textarea>
+
+            <label>Precio (COP):</label>
+            <input type="number" id="precioInput" placeholder="Ej: 150000">
+
+            <div class="modal-actions">
+                <button onclick="guardarDatosCupon()" class="btn-save">Guardar</button>
+                <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script src="panel-cupones.js"></script>
+
+</body>
+</html>

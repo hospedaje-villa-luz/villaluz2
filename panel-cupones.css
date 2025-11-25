@@ -1,0 +1,166 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    background: #f0f2f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ----- SIDEBAR MEJORADO ----- */
+.sidebar {
+    width: 240px;
+    background: #1a237e;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.sidebar li {
+    padding: 15px;
+    margin: 8px 0;
+    background: rgba(255,255,255,0.05);
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar .active, .sidebar li:hover {
+    background: #ffffff;
+    color: #1a237e;
+    transform: translateX(5px);
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+.sidebar li i { font-size: 18px; }
+
+/* ----- CONTENIDO PRINCIPAL ----- */
+main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Scroll solo en el contenido */
+}
+
+.topbar {
+    background: white;
+    padding: 20px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.topbar h1 { margin: 0; color: #333; font-size: 24px; }
+
+.actions-bar {
+    padding: 20px 30px 0;
+    text-align: right;
+}
+
+.btn-agregar {
+    background: #00c853;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,200,83,0.3);
+    transition: 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-agregar:hover { background: #009624; transform: translateY(-2px); }
+
+.cupones-container {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* ----- TARJETAS ADMIN ----- */
+.cupon-card-admin {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
+    position: relative;
+    border-left: 5px solid #1a237e;
+}
+
+.cupon-card-admin.inactivo {
+    border-left-color: #ccc;
+    opacity: 0.7;
+    background: #f9f9f9;
+}
+
+.cupon-card-admin h3 { margin: 0 0 10px; color: #1a237e; font-size: 20px; }
+.descripcion-preview { font-size: 14px; color: #666; white-space: pre-line; margin-bottom: 15px; max-height: 80px; overflow-y: auto;}
+.precio-tag { font-size: 22px; font-weight: bold; color: #333; display: block; margin-bottom: 20px; }
+
+.admin-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.btn-editar, .btn-eliminar {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px; border: none;
+    display: flex; align-items: center; gap: 5px;
+}
+.btn-editar { background: #e3f2fd; color: #1565c0; }
+.btn-editar:hover { background: #bbdefb; }
+.btn-eliminar { background: #ffebee; color: #c62828; }
+.btn-eliminar:hover { background: #ffcdd2; }
+
+/* Switch CSS */
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: #1a237e; }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* ----- MODAL ----- */
+.modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    justify-content: center; align-items: center; z-index: 100;
+    animation: fadeIn 0.3s;
+}
+@keyframes fadeIn { from {opacity:0} to {opacity:1} }
+
+.modal-content {
+    background: white; padding: 30px; border-radius: 15px; width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.modal-content h2 { margin-top: 0; color: #1a237e; }
+.modal-content label { display: block; margin-top: 15px; font-weight: 600; color: #555; }
+.modal-content input, .modal-content textarea {
+    width: 100%; padding: 10px; margin-top: 5px;
+    border-radius: 8px; border: 1px solid #ddd; font-family: inherit; box-sizing: border-box; /* Importante */
+}
+.modal-actions { margin-top: 25px; display: flex; gap: 10px; }
+.btn-save { flex: 2; background: #1a237e; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+.btn-cancel { flex: 1; background: #e0e0e0; color: #333; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-size: 16px; }
